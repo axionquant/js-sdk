@@ -165,6 +165,10 @@ class StocksAPI extends BaseAPI {
     quote(ticker: string): Promise<ApiResponse> {
         return this._request("GET", `stocks/${ticker}/quote`);
     }
+
+    actions(ticker: string): Promise<ApiResponse> {
+        return this._request("GET", `stocks/${ticker}/actions`);
+    }
 }
 
 class CryptoAPI extends BaseAPI {

@@ -101,6 +101,9 @@ await client.stocks.losers({ days: 5, limit: 10 });
 
 // Get stock quote
 await client.stocks.quote('AAPL');
+
+// Get dividend and split history
+await client.stocks.actions('AAPL');
 ```
 
 ### Crypto
