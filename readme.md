@@ -316,10 +316,15 @@ await client.credit.ratings('entity-id');
 
 ### ESG
 
-Environmental, social, and governance (ESG) data.
+Environmental, social, and governance (ESG) data. `data()` returns all category scores, while the individual methods return a single category record.
 
 ```js
 await client.esg.data('AAPL');
+await client.esg.overall('AAPL');
+await client.esg.social('AAPL');
+await client.esg.governance('AAPL');
+await client.esg.controversy('AAPL');
+await client.esg.environment('AAPL');
 ```
 
 ### ETFs

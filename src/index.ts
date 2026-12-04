@@ -25,6 +25,26 @@ class ESGAPI extends BaseAPI {
     data(ticker: string): Promise<ApiResponse> {
         return this._request("GET", `esg/${ticker}`);
     }
+
+    overall(ticker: string): Promise<ApiResponse> {
+        return this._request("GET", `esg/${ticker}/overall`);
+    }
+
+    social(ticker: string): Promise<ApiResponse> {
+        return this._request("GET", `esg/${ticker}/social`);
+    }
+
+    governance(ticker: string): Promise<ApiResponse> {
+        return this._request("GET", `esg/${ticker}/governance`);
+    }
+
+    controversy(ticker: string): Promise<ApiResponse> {
+        return this._request("GET", `esg/${ticker}/controversy`);
+    }
+
+    environment(ticker: string): Promise<ApiResponse> {
+        return this._request("GET", `esg/${ticker}/environment`);
+    }
 }
 
 class ETFAPI extends BaseAPI {
