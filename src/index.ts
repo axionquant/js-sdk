@@ -45,6 +45,10 @@ class ESGAPI extends BaseAPI {
     environment(ticker: string): Promise<ApiResponse> {
         return this._request("GET", `esg/${ticker}/environment`);
     }
+
+    csa(ticker: string): Promise<ApiResponse> {
+        return this._request("GET", `esg/${ticker}/csa`);
+    }
 }
 
 class ETFAPI extends BaseAPI {
@@ -273,6 +277,14 @@ class ForexAPI extends BaseAPI {
     quote(ticker: string): Promise<ApiResponse> {
         return this._request("GET", `forex/${ticker}/quote`);
     }
+
+    forwardRate(ticker: string, params: { tenor?: string } = {}): Promise<ApiResponse> {
+        return this._request("GET", `forex/${ticker}/forward-rate`, params);
+    }
+
+    forwardPoints(ticker: string, params: { tenor?: string } = {}): Promise<ApiResponse> {
+        return this._request("GET", `forex/${ticker}/forward-points`, params);
+    }
 }
 
 class FuturesAPI extends BaseAPI {
@@ -389,6 +401,18 @@ class EconAPI extends BaseAPI {
 
     calendar(params: { from?: string, to?: string, country?: string, minImportance?: number, currency?: string, category?: string, limit?: number } = {}): Promise<ApiResponse> {
         return this._request("GET", "econ/calendar", params);
+    }
+
+    bonds(params: { country?: string, tenor?: string } = {}): Promise<ApiResponse> {
+        return this._request("GET", "econ/bonds", params);
+    }
+
+    bond(ticker: string): Promise<ApiResponse> {
+        return this._request("GET", `econ/bond/${ticker}`);
+    }
+
+    bondList(column: string): Promise<ApiResponse> {
+        return this._request("GET", `econ/bond/list/${column}`);
     }
 }
 

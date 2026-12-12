@@ -130,6 +130,8 @@ await client.forex.prices('EURUSD', { from: '2024-01-01', to: '2024-12-31' });
 await client.forex.gainers({ limit: 5 });
 await client.forex.losers();
 await client.forex.quote('EURUSD');
+await client.forex.forwardRate('EURUSD', { tenor: '3M' });
+await client.forex.forwardPoints('EURUSD');
 ```
 
 ### Futures
@@ -303,6 +305,11 @@ await client.econ.calendar({
   category: 'employment',
   limit: 25
 });
+
+// Government bonds
+await client.econ.bonds({ country: 'US', tenor: '10Y' });
+await client.econ.bond('US10Y');
+await client.econ.bondList('tenor');
 ```
 
 ### Credit
@@ -316,7 +323,7 @@ await client.credit.ratings('entity-id');
 
 ### ESG
 
-Environmental, social, and governance (ESG) data. `data()` returns all category scores, while the individual methods return a single category record.
+Environmental, social, and governance (ESG) data. `data()` returns all category scores, the individual methods return a single category record, and `csa()` returns the Corporate Sustainability Assessment score.
 
 ```js
 await client.esg.data('AAPL');
@@ -325,6 +332,7 @@ await client.esg.social('AAPL');
 await client.esg.governance('AAPL');
 await client.esg.controversy('AAPL');
 await client.esg.environment('AAPL');
+await client.esg.csa('AAPL');
 ```
 
 ### ETFs
